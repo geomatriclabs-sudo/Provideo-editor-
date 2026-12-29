@@ -1,0 +1,50 @@
+
+
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+_{margin:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#111;color:#fff;overflow:hidden}
+#preview{height:52vh;background:#000;position:relative;overflow:hidden;touch-action:none}
+.layer{position:absolute;left:30%;top:30%;width:150px;height:100px;background:linear-gradient(45deg,#ff0055,#ffaa00);display:flex;align-items:center;justify-content:center;border-radius:8px;touch-action:none}
+.layer.sel{outline:3px solid #00e5ff}
+.handle{position:absolute;width:22px;height:22px;background:#00e5ff;border-radius:50%;right:-11px;bottom:-11px;display:none}
+.layer.sel .handle{display:block}
+#tools{height:10vh;display:flex;gap:10px;padding:10px;background:#1c1c1c}
+button{flex:1;background:#2a2a2a;color:#fff;border:0;border-radius:8px}
+#timeline{height:38vh;background:#181818;padding:10px}
+.track{height:45px;background:#222;margin:8px 0;position:relative;border-radius:6px}
+.clip{position:absolute;left:20px;top:5px;width:160px;height:35px;background:#7c4dff;border-radius:6px;padding:8px;touch-action:none}
+.clip.sel{outline:3px solid #00e5ff}
+.edge{position:absolute;right:0;top:0;width:18px;height:100%;background:#00e5ff}
+</style></head><body>
+<div id="preview"><div class="layer" id="layer1">VIDEO / PHOTO<div class="handle" id="handle"></div></div></div>
+<div id="tools"><button onclick="addText()">+ Text</button><button onclick="addShape()">+ Shape</button><button>Keyframe</button><button>Export 4K</button></div>
+<div id="timeline"><div>Timeline (Fix)</div>
+<div class="track"><div class="clip" id="clip1">Video Layer<div class="edge" id="edge"></div></div></div>
+<div class="track"><div class="clip" style="background:#00bfa5">Audio Layer</div></div>
+<div class="track"><div class="clip" style="background:#ff9100">Text Layer</div></div></div>
+<script>
+let layer=document.getElementById('layer1'),scale=1,lastDist=0,sx,sy,ox,oy,moving=false,resizing=false;
+http://layer.onclick=()=>layer.classList.toggle('sel');
+let pv=document.getElementById('preview');
+http://pv.addEventListener('touchmove',e=>{if(e.touches.length==2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastDist)scale=Math.max(.3,Math.min(5,scale_d/lastDist));lastDist=d;layer.style.transform='scale('+scale+')'}},{passive:false});
+http://pv.addEventListener('touchend',()=>lastDist=0);
+http://layer.addEventListener('touchstart',e=>{moving=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;ox=layer.offsetLeft;oy=layer.offsetTop});
+http://layer.addEventListener('touchmove',e=>{if(moving&&!resizing){layer.style.left=ox+e.touches[0].clientX-sx+'px';layer.style.top=oy+e.touches[0].clientY-sy+'px'}});
+http://layer.addEventListener('touchend',()=>moving=false);
+let h=document.getElementById('handle');
+http://h.addEventListener('touchstart',e=>{e.stopPropagation();resizing=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;ox=layer.offsetWidth;oy=layer.offsetHeight});
+http://h.addEventListener('touchmove',e=>{e.stopPropagation();layer.style.width=Math.max(40,ox+e.touches[0].clientX-sx)+'px';layer.style.height=Math.max(30,oy+e.touches[0].clientY-sy)+'px'});
+http://h.addEventListener('touchend',()=>resizing=false);
+let clip=document.getElementById('clip1'),edge=document.getElementById('edge'),cm=false,ce=false;
+http://clip.onclick=()=>{clip.classList.toggle('sel');layer.classList.toggle('sel')};
+http://clip.addEventListener('touchstart',e=>{cm=true;sx=e.touches[0].clientX;ox=clip.offsetLeft});
+http://clip.addEventListener('touchmove',e=>{if(cm&&!ce)clip.style.left=Math.max(0,ox+e.touches[0].clientX-sx)+'px'});
+http://clip.addEventListener('touchend',()=>cm=false);
+http://edge.addEventListener('touchstart',e=>{e.stopPropagation();ce=true;sx=e.touches[0].clientX;ox=clip.offsetWidth});
+http://edge.addEventListener('touchmove',e=>{e.stopPropagation();clip.style.width=Math.max(50,ox+e.touches[0].clientX-sx)+'px'});
+http://edge.addEventListener('touchend',()=>ce=false);
+function addText(){layer.textContent='Your Text';layer.style.background='transparent';layer.style.fontSize='28px'}
+function addShape(){layer.textContent='';layer.style.borderRadius='50%'}
+</script></body></html>
