@@ -7,17 +7,23 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#111;color:#fff;overflow:hidden}
-#preview{position:relative;height:56vh;background:#000;overflow:hidden;touch-action:none}
-.drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-#media{left:50%;top:50%;width:220px;height:140px;margin:-70px 0 0 -110px;border-radius:14px;background:linear-gradient(135deg,#ff0055,#ff8800);display:flex;align-items:center;justify-content:center;font-size:22px}
-.txt{left:40%;top:20%;font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px 4px #000;padding:8px}
+#preview{position:relative;height:52vh;background:#000;overflow:hidden;touch-action:none}
+.drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:center}
+.sel{outline:3px solid #00e5ff;outline-offset:2px}
+#media{left:25%;top:25%;width:220px;height:140px;border-radius:14px;background:linear-gradient(135deg,#ff0055,#ff8800);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+#media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.txt{left:35%;top:15%;font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px 4px #000;padding:8px}
 .shape{left:15%;top:65%;width:70px;height:70px;border-radius:50%;background:#00ccff}
-#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px;background:#1c1c1c}
-button{height:64px;border:0;border-radius:12px;background:#2c2c2c;color:#fff;font-size:15px}
-#timeline{background:#181818;padding:10px;height:32vh}
-h3{margin:4px 0 10px;font-weight:normal}
-.track{position:relative;height:52px;background:#262626;border-radius:8px;margin-bottom:8px;overflow:hidden}
-.layer{position:absolute;left:30px;top:0;height:52px;width:55%;border-radius:8px;padding:14px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#1c1c1c}
+button{height:58px;border:0;border-radius:12px;background:#2c2c2c;color:#fff;font-size:14px}
+#del{background:#c62828}
+#bar{display:flex;gap:8px;align-items:center;padding:0 10px 10px;background:#1c1c1c}
+#bar button{flex:1}
+input[type=color]{width:58px;height:58px;border:0;background:none}
+#timeline{background:#181818;padding:10px;height:26vh}
+h3{margin:4px 0 10px;font-weight:normal;font-size:16px}
+.track{position:relative;height:44px;background:#262626;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.layer{position:absolute;left:30px;top:0;height:44px;width:55%;border-radius:8px;padding:12px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
 #v{background:#7b3ff2}#a{background:#00bfa6}#t{background:#ff9800}
 </style>
 </head>
@@ -26,11 +32,17 @@ h3{margin:4px 0 10px;font-weight:normal}
 <div id="media" class="drag">VIDEO / PHOTO</div>
 </div>
 <div id="tools">
+<button onclick="document.getElementById('file').click()">Upload</button>
 <button onclick="addText()">+ Text</button>
 <button onclick="addShape()">+ Shape</button>
-<button onclick="alert('Keyframe added')">Keyframe</button>
+<button id="del" onclick="delSel()">Delete</button>
+</div>
+<div id="bar">
+<button onclick="editText()">Edit Text</button>
+<input type="color" id="color" value="#ffffff" oninput="setColor(this.value)">
 <button onclick="alert('Export 4K')">Export 4K</button>
 </div>
+<input type="file" id="file" accept="image/*,video/*" hidden>
 <div id="timeline">
 <h3>Timeline (Drag layers left-right)</h3>
 <div class="track"><div class="layer" id="v">Video Layer</div></div>
@@ -38,46 +50,105 @@ h3{margin:4px 0 10px;font-weight:normal}
 <div class="track"><div class="layer" id="t">Text Layer</div></div>
 </div>
 <script>
+let selected=null;
+function select(el){
+document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+selected=el;if(el)el.classList.add('sel');
+}
+document.getElementById('preview').addEventListener('pointerdown',e=>{
+if(e.target.id=='preview')select(null);
+});
 function makeDrag(el,onlyX){
-let sx,sy,ox,oy,on=false;
+let pts=new Map(),sx,sy,ox,oy,startDist=0,startScale=1;
+if(!el.dataset.s)el.dataset.s=1;
 el.addEventListener('pointerdown',e=>{
-on=true;sx=e.clientX;sy=e.clientY;
+select(el);
+pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+el.setPointerCapture(e.pointerId);
 let r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
-ox=r.left-p.left;oy=r.top-p.top;
-el.style.margin='0';el.style.left=ox+'px';el.style.top=oy+'px';
-el.setPointerCapture(e.pointerId);e.preventDefault();
+sx=e.clientX;sy=e.clientY;ox=r.left-p.left;oy=r.top-p.top;
+el.style.left=ox+'px';el.style.top=oy+'px';
+if(pts.size==2){
+let a=[...pts.values()];
+startDist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+startScale=parseFloat(el.dataset.s);
+}
+e.preventDefault();e.stopPropagation();
 });
 el.addEventListener('pointermove',e=>{
-if(!on)return;
+if(!pts.has(e.pointerId))return;
+pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pts.size==2&&!onlyX){
+let a=[...pts.values()];
+let d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+let s=Math.max(.3,Math.min(3,startScale*d/startDist));
+el.dataset.s=s;el.style.transform='scale('+s+')';
+return;
+}
+if(pts.size==1){
 let p=el.parentElement.getBoundingClientRect();
-let x=ox+e.clientX-sx;
-x=Math.max(0,Math.min(x,p.width-el.offsetWidth));
+let x=Math.max(0,Math.min(ox+e.clientX-sx,p.width-el.offsetWidth));
 el.style.left=x+'px';
 if(!onlyX){
-let y=oy+e.clientY-sy;
-y=Math.max(0,Math.min(y,p.height-el.offsetHeight));
+let y=Math.max(0,Math.min(oy+e.clientY-sy,p.height-el.offsetHeight));
 el.style.top=y+'px';
+}
 }
 e.preventDefault();
 });
-el.addEventListener('pointerup',()=>on=false);
-el.addEventListener('pointercancel',()=>on=false);
+function end(e){pts.delete(e.pointerId)}
+el.addEventListener('pointerup',end);
+el.addEventListener('pointercancel',end);
 }
 makeDrag(document.getElementById('media'),false);
 document.querySelectorAll('.layer').forEach(el=>makeDrag(el,true));
 function addText(){
 let d=document.createElement('div');
 d.className='drag txt';d.textContent='Your Text';
-document.getElementById('preview').appendChild(d);makeDrag(d,false);
+document.getElementById('preview').appendChild(d);makeDrag(d,false);select(d);
 }
 function addShape(){
 let d=document.createElement('div');
 d.className='drag shape';
-document.getElementById('preview').appendChild(d);makeDrag(d,false);
+document.getElementById('preview').appendChild(d);makeDrag(d,false);select(d);
 }
+function delSel(){
+if(!selected){alert('Pehle kuch select karo');return}
+selected.remove();selected=null;
+}
+function editText(){
+if(!selected||!selected.classList.contains('txt')){alert('Pehle Text select karo');return}
+let t=prompt('Apna text likho',selected.textContent);
+if(t)selected.textContent=t;
+}
+function setColor(c){
+if(!selected){alert('Pehle kuch select karo');return}
+if(selected.classList.contains('txt'))selected.style.color=c;
+else selected.style.background=c;
+}
+document.getElementById('file').addEventListener('change',e=>{
+let f=e.target.files[0];if(!f)return;
+let url=URL.createObjectURL(f);
+let m=document.getElementById('media');
+if(!m){alert('Media box delete ho gaya, page refresh karo');return}
+m.innerHTML=f.type.startsWith('video')
+?'<video src="'+url+'" autoplay loop muted playsinline></video>'
+:'<img src="'+url+'">';
+select(m);
+});
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
 
 
 
