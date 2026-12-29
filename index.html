@@ -1,60 +1,85 @@
-
-
-
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pro Video Editor</title>
 <style>
-_{margin:0;box-sizing:border-box;font-family:sans-serif;-webkit-user-select:none;user-select:none}
-body{background:#111;color:#fff;overflow:hidden;touch-action:none}
-#preview{height:52vh;background:#000;position:relative;overflow:hidden;touch-action:none}
-.layer{position:absolute;left:110px;top:120px;width:150px;height:100px;background:linear-gradient(45deg,#ff0055,#ffaa00);display:flex;align-items:center;justify-content:center;border-radius:8px;touch-action:none}
-.layer.sel{outline:3px solid #00e5ff}
-.handle{position:absolute;width:28px;height:28px;background:#00e5ff;border-radius:50%;right:-14px;bottom:-14px;display:none;touch-action:none}
-.layer.sel .handle{display:block}
-#tools{height:10vh;display:flex;gap:10px;padding:10px;background:#1c1c1c}
-button{flex:1;background:#2a2a2a;color:#fff;border:0;border-radius:8px}
-#timeline{height:38vh;background:#181818;padding:10px;touch-action:none}
-.track{height:45px;background:#222;margin:8px 0;position:relative;border-radius:6px}
-.clip{position:absolute;left:20px;top:5px;width:160px;height:35px;background:#7c4dff;border-radius:6px;padding:8px;touch-action:none}
-.clip.sel{outline:3px solid #00e5ff}
-.edge{position:absolute;right:0;top:0;width:24px;height:100%;background:#00e5ff;touch-action:none}
-</style></head><body>
-<div id="preview"><div class="layer" id="layer1">VIDEO / PHOTO<div class="handle" id="handle"></div></div></div>
-<div id="tools"><button id="bText">+ Text</button><button id="bShape">+ Shape</button><button>Keyframe</button><button>Export 4K</button></div>
-<div id="timeline"><div>Timeline (Fix)</div>
-<div class="track"><div class="clip" id="clip1">Video Layer<div class="edge" id="edge"></div></div></div>
-<div class="track"><div class="clip" style="background:#00bfa5">Audio Layer</div></div>
-<div class="track"><div class="clip" style="background:#ff9100">Text Layer</div></div></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#111;color:#fff;overflow:hidden}
+#preview{position:relative;height:56vh;background:#000;overflow:hidden;touch-action:none}
+.drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#media{left:50%;top:50%;width:220px;height:140px;margin:-70px 0 0 -110px;border-radius:14px;background:linear-gradient(135deg,#ff0055,#ff8800);display:flex;align-items:center;justify-content:center;font-size:22px}
+.txt{left:40%;top:20%;font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px 4px #000;padding:8px}
+.shape{left:15%;top:65%;width:70px;height:70px;border-radius:50%;background:#00ccff}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px;background:#1c1c1c}
+button{height:64px;border:0;border-radius:12px;background:#2c2c2c;color:#fff;font-size:15px}
+#timeline{background:#181818;padding:10px;height:32vh}
+h3{margin:4px 0 10px;font-weight:normal}
+.track{position:relative;height:52px;background:#262626;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.layer{position:absolute;left:30px;top:0;height:52px;width:55%;border-radius:8px;padding:14px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#v{background:#7b3ff2}#a{background:#00bfa6}#t{background:#ff9800}
+</style>
+</head>
+<body>
+<div id="preview">
+<div id="media" class="drag">VIDEO / PHOTO</div>
+</div>
+<div id="tools">
+<button onclick="addText()">+ Text</button>
+<button onclick="addShape()">+ Shape</button>
+<button onclick="alert('Keyframe added')">Keyframe</button>
+<button onclick="alert('Export 4K')">Export 4K</button>
+</div>
+<div id="timeline">
+<h3>Timeline (Drag layers left-right)</h3>
+<div class="track"><div class="layer" id="v">Video Layer</div></div>
+<div class="track"><div class="layer" id="a">Audio Layer</div></div>
+<div class="track"><div class="layer" id="t">Text Layer</div></div>
+</div>
 <script>
-let L=document.getElementById('layer1'),H=document.getElementById('handle'),C=document.getElementById('clip1'),E=document.getElementById('edge');
-let mode='',sx=0,sy=0,ox=0,oy=0,ow=0,oh=0,moved=false,pts={},lastD=0,scale=1;
-function start(e,m,el){mode=m;moved=false;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;ow=el.offsetWidth;oh=el.offsetHeight;el.setPointerCapture(e.pointerId);e.preventDefault()}
-http://L.onpointerdown=e=>{if(e.target==H)return;start(e,'move',L)};
-http://H.onpointerdown=e=>{e.stopPropagation();start(e,'resize',L)};
-http://C.onpointerdown=e=>{if(e.target==E)return;start(e,'clip',C)};
-http://E.onpointerdown=e=>{e.stopPropagation();start(e,'edge',C)};
-http://document.onpointermove=e=>{
- if(!mode)return;let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
- if(mode=='move'){L.style.left=(ox+dx)+'px';L.style.top=(oy+dy)+'px'}
- if(mode=='resize'){L.style.width=Math.max(40,ow+dx)+'px';L.style.height=Math.max(30,oh+dy)+'px'}
- if(mode=='clip'){C.style.left=Math.max(0,ox+dx)+'px'}
- if(mode=='edge'){C.style.width=Math.max(50,ow+dx)+'px'}
-};
-http://document.onpointerup=e=>{
- if(!moved&&(mode=='move'||mode=='clip')){L.classList.toggle('sel');C.classList.toggle('sel')}
- mode='';
-};
-let PV=document.getElementById('preview');
-http://PV.onpointerdown=e=>{pts[e.pointerId]=e};
-http://PV.onpointermove=e=>{
- if(pts[e.pointerId])pts[e.pointerId]=e;
- let a=Object.values(pts);
- if(a.length==2){let d=Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY);
-  if(lastD){scale=Math.max(.3,Math.min(5,scale_d/lastD));L.style.transform='scale('+scale+')'}
-  lastD=d;mode='';}
-};
-http://PV.onpointerup=e=>{delete pts[e.pointerId];lastD=0};
-http://PV.onpointercancel=e=>{delete pts[e.pointerId];lastD=0};
-http://document.getElementById('bText').onclick=()=>{L.firstChild.textContent='Your Text';L.style.background='transparent';L.style.fontSize='28px'};
-http://document.getElementById('bShape').onclick=()=>{L.firstChild.textContent='';L.style.borderRadius='50%'};
-</script></body></html>
+function makeDrag(el,onlyX){
+let sx,sy,ox,oy,on=false;
+el.addEventListener('pointerdown',e=>{
+on=true;sx=e.clientX;sy=e.clientY;
+let r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
+ox=r.left-p.left;oy=r.top-p.top;
+el.style.margin='0';el.style.left=ox+'px';el.style.top=oy+'px';
+el.setPointerCapture(e.pointerId);e.preventDefault();
+});
+el.addEventListener('pointermove',e=>{
+if(!on)return;
+let p=el.parentElement.getBoundingClientRect();
+let x=ox+e.clientX-sx;
+x=Math.max(0,Math.min(x,p.width-el.offsetWidth));
+el.style.left=x+'px';
+if(!onlyX){
+let y=oy+e.clientY-sy;
+y=Math.max(0,Math.min(y,p.height-el.offsetHeight));
+el.style.top=y+'px';
+}
+e.preventDefault();
+});
+el.addEventListener('pointerup',()=>on=false);
+el.addEventListener('pointercancel',()=>on=false);
+}
+makeDrag(document.getElementById('media'),false);
+document.querySelectorAll('.layer').forEach(el=>makeDrag(el,true));
+function addText(){
+let d=document.createElement('div');
+d.className='drag txt';d.textContent='Your Text';
+document.getElementById('preview').appendChild(d);makeDrag(d,false);
+}
+function addShape(){
+let d=document.createElement('div');
+d.className='drag shape';
+document.getElementById('preview').appendChild(d);makeDrag(d,false);
+}
+</script>
+</body>
+</html>
+
+
+
+
+
