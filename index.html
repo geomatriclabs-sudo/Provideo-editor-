@@ -12,15 +12,15 @@ header{display:flex;align-items:center;gap:10px;padding:12px;background:#0d0d0d;
 header b{font-size:20px}header b span{color:#f5b942}
 .premium{color:#f5b942;border:1px solid #f5b942;border-radius:20px;padding:4px 10px;font-size:12px}
 #export{margin-left:auto;background:linear-gradient(135deg,#f5b942,#c47f12);color:#000;border:0;border-radius:20px;padding:9px 16px;font-weight:bold}
-#preview{position:relative;height:38vh;background:radial-gradient(circle at 70% 60%,#3a2a08,#0a1a2e 55%,#000);overflow:hidden;touch-action:none}
-#preview:before{content:"🌍  London • Paris • Istanbul • Dubai";position:absolute;top:45%;left:0;right:0;text-align:center;color:#f5d48a;font-size:15px;opacity:.8}
+#preview{position:relative;height:38vh;background:#0a1a2e;overflow:hidden;touch-action:none}
 .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);padding:7px 10px;border-radius:8px;font-size:12px;z-index:99}
 .tag i{color:red;font-style:normal}.k4{position:absolute;top:10px;right:10px;color:#f5b942;border:1px solid #f5b942;padding:3px 7px;border-radius:5px;z-index:99}
-#play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:26px;z-index:98}
+#play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);color:#fff;font-size:24px;z-index:98}
 .time{display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;color:#ccc;background:#0d0d0d}
-input[type=range]{width:96%;margin:0 2%;accent-color:#f5b942}
-.tools{display:flex;overflow-x:auto;gap:4px;padding:8px;background:#111;border-top:1px solid #222}
-.tools button{flex:1;min-width:62px;background:none;border:0;color:#ddd;font-size:12px;padding:6px 2px}
+input[type=range]{accent-color:#f5b942}
+.seek{width:96%;margin:0 2%}
+.tools{display:flex;overflow-x:auto;padding:8px;background:#111}
+.tools button{flex:1;min-width:62px;background:none;border:0;color:#ddd;font-size:12px}
 .tools button span{display:block;font-size:21px;color:#f5b942;margin-bottom:3px}
 #timeline{background:#0b0b0b;padding:10px;border-top:1px solid #2a2110;position:relative}
 #timeline h3{font-size:15px;margin-bottom:8px}#timeline h3 span{color:#f5b942;margin-left:12px;font-size:13px}
@@ -28,52 +28,46 @@ input[type=range]{width:96%;margin:0 2%;accent-color:#f5b942}
 .track{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .label{width:34px;text-align:center;border-radius:6px;padding:5px 0;font-size:12px;font-weight:bold;flex:none}
 .v2{background:#6a4a00}.v1{background:#333}.tt{background:#6a1b9a}.a1,.a2{background:#00695c}
-.lane{position:relative;flex:1;height:42px;background:#181818;border-radius:7px;overflow:hidden}
-.clip{position:absolute;top:0;height:42px;border-radius:7px;padding:5px 8px;font-size:11px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
-.c1{left:4px;width:42%;background:#7b3ff2}
-.c2{left:4px;width:92%;background:linear-gradient(90deg,#123,#7b3ff2);display:flex;gap:5px}
-.c2 div{flex:1;background:linear-gradient(135deg,#f5b942,#123);border-radius:5px;padding:14px 3px 2px;white-space:nowrap;overflow:hidden}
-.c3{left:4px;width:70%;background:#ff9800;color:#000}
-.c4{left:4px;width:92%;background:#0b5c46}
-.c5{left:4px;width:92%;background:#083f3a}
-#head{position:absolute;top:58px;bottom:8px;left:52%;width:2px;background:#f5b942;z-index:50}
-#head:before{content:"◆";position:absolute;top:-14px;left:-7px;color:#f5b942}
-.fx{display:flex;gap:12px;overflow-x:auto;padding:10px;background:#111;text-align:center;font-size:12px}
-.fx div{flex:none}.fx i{display:block;font-style:normal;font-size:22px;color:#f5b942;margin-bottom:3px}
+.lane{position:relative;flex:1;height:44px;background:#181818;border-radius:7px;overflow:hidden}
+.clip{position:absolute;top:0;height:44px;border-radius:7px;padding:5px 14px;font-size:11px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;white-space:nowrap;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.35)}
+.clip:before,.clip:after{content:"┃";position:absolute;top:12px;color:#fff;font-weight:bold}
+.clip:before{left:2px}.clip:after{right:2px}
+.clip span{background:rgba(0,0,0,.55);padding:2px 5px;border-radius:4px}
+#head{position:absolute;top:58px;bottom:8px;left:52%;width:2px;background:#f5b942;z-index:50;pointer-events:none}
+.fx{display:flex;gap:14px;overflow-x:auto;padding:10px;background:#111;text-align:center;font-size:12px}
+.fx div{flex:none}.fx i{display:block;font-style:normal;font-size:22px;color:#f5b942}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px;background:#111}
 .thumb{flex:none;width:74px;text-align:center;font-size:11px}
 .thumb div{height:48px;border-radius:8px;margin-bottom:4px;border:2px solid transparent}
 .thumb.sel div{border-color:#f5b942}
 nav{display:flex;background:#0d0d0d;border-top:1px solid #2a2110;padding:8px 0}
 nav button{flex:1;background:none;border:0;color:#aaa;font-size:12px}
-nav button span{display:block;font-size:20px}
-nav .on{color:#f5b942}
+nav button span{display:block;font-size:20px}nav .on{color:#f5b942}
 .drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:center;z-index:20}
 .sel{outline:3px solid #00e5ff}
-#media{left:22%;top:22%;width:56%;height:56%;border-radius:12px;overflow:hidden;display:none}
-#media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.txt{left:32%;top:12%;font-size:26px;font-weight:bold;text-shadow:2px 2px 4px #000;padding:6px;white-space:nowrap}
-.sticker{left:72%;top:14%;font-size:52px}
+#media{left:8%;top:16%;width:84%;height:68%;border-radius:12px;overflow:hidden}
+#media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none;image-rendering:auto}
+.txt{left:32%;top:8%;font-size:26px;font-weight:bold;text-shadow:2px 2px 4px #000;padding:6px;white-space:nowrap}
+.sticker{left:74%;top:10%;font-size:52px}
 #panel{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#161616}
 #panel button{height:46px;border:0;border-radius:10px;background:#2c2c2c;color:#fff}
-#panel label{font-size:12px;align-self:center}
-#panel input{width:100%}
+#panel label{font-size:12px;align-self:center}#panel input{width:100%}
 </style>
 </head>
 <body>
-<header><span>‹</span><b>Premium <span>Pro</span></b><span class="premium">👑 PREMIUM</span><button id="export" onclick="savePhoto()">⬆ Export</button></header>
+<header><span>‹</span><b>Premium <span>Pro</span></b><span class="premium">👑 PREMIUM</span><button id="export" onclick="savePhoto()">⬆ Export 4K</button></header>
 
 <div id="preview">
 <div class="tag"><i>●</i> DOCUMENTARY<br>The Silk Road Journey</div>
 <div class="k4">4K</div>
-<div id="media" class="drag"></div>
+<div id="media" class="drag"><img crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1280px-World_map_-_low_resolution.svg.png"></div>
 <button id="play" onclick="togglePlay()">▶</button>
 </div>
-<div class="time"><span>Ep. 04 — Ancient Routes</span><span>00:01:24 / 00:03:18</span></div>
-<input type="range" value="35">
+<div class="time"><span>Ep. 04 — Ancient Routes</span><span id="tcode">00:01:24 / 00:03:18</span></div>
+<input class="seek" type="range" value="35" oninput="document.getElementById('head').style.left=(12+this.value*.8)+'%'">
 
 <div class="tools">
-<button onclick="alert('Trim: clip select karke drag karo')"><span>◆</span>Trim</button>
+<button onclick="alert('Layer ke kinare ko finger se kheecho, lamba-chota hoga')"><span>◆</span>Trim</button>
 <button onclick="splitClip()"><span>✂</span>Split</button>
 <button onclick="delSel()"><span>🗑</span>Delete</button>
 <button onclick="addText()"><span>T</span>Text</button>
@@ -84,17 +78,13 @@ nav .on{color:#f5b942}
 </div>
 
 <div id="panel">
-<button onclick="flip()">Flip</button>
-<button onclick="copySel()">Copy</button>
-<button onclick="nextFont()">Font</button>
-<button onclick="nextAnim()">Animation</button>
-<button onclick="addSticker()">Sticker</button>
-<button onclick="document.getElementById('music').click()">Music</button>
-<button onclick="editText()">Edit Text</button>
-<button onclick="toggleShadow()">Shadow</button>
-<label>Zoom</label><input type="range" min="30" max="300" value="100" oninput="setZoom(this.value)">
-<label>Chauda-Patla</label><input type="range" min="30" max="300" value="100" oninput="setWide(this.value)">
-<label>Lamba-Chota</label><input type="range" min="30" max="300" value="100" oninput="setTall(this.value)">
+<button onclick="flip()">Flip</button><button onclick="copySel()">Copy</button>
+<button onclick="nextFont()">Font</button><button onclick="nextAnim()">Animation</button>
+<button onclick="addSticker()">Sticker</button><button onclick="document.getElementById('music').click()">Music</button>
+<button onclick="editText()">Edit Text</button><button onclick="toggleShadow()">Shadow</button>
+<label>Zoom No Limit</label><input type="range" min="10" max="1000" value="100" oninput="setZoom(this.value)">
+<label>Chauda-Patla</label><input type="range" min="10" max="1000" value="100" oninput="setWide(this.value)">
+<label>Lamba-Chota</label><input type="range" min="10" max="1000" value="100" oninput="setTall(this.value)">
 <label>Rotate</label><input type="range" min="-180" max="180" value="0" oninput="setRotate(this.value)">
 <label>Opacity</label><input type="range" min="10" max="100" value="100" oninput="setOpacity(this.value)">
 <label>Color</label><input type="color" value="#ffffff" oninput="setColor(this.value)">
@@ -103,14 +93,14 @@ nav .on{color:#f5b942}
 </div>
 
 <div id="timeline">
-<h3>Timeline <span>00:01:24:16</span></h3>
+<h3>Timeline <span>Layer kinara kheecho = lamba-chota</span></h3>
 <div class="ruler"><span>00:00:20</span><span>00:00:40</span><span>00:01:00</span><span>00:01:20</span><span>00:01:40</span><span>00:02:00</span></div>
 <div id="head"></div>
-<div class="track"><div class="label v2">V2</div><div class="lane"><div class="clip c1">T&nbsp; Title: The Silk Road</div></div></div>
-<div class="track"><div class="label v1">V1</div><div class="lane"><div class="clip c2"><div>Map_Anim_01</div><div>Drone_Alps.mp4</div><div>Interview.mp4</div><div>B-Roll_Istanbul</div><div>B-Roll_Dubai</div></div></div></div>
-<div class="track"><div class="label tt">T</div><div class="lane"><div class="clip c3">Text Layer</div></div></div>
-<div class="track"><div class="label a1">A1</div><div class="lane"><div class="clip c4">♪ Music — Cinematic<br>▂▅▃▇▅▂▆▃▅▇▂▅▃▆▅▂▇▃▅▆</div></div></div>
-<div class="track"><div class="label a2">A2</div><div class="lane"><div class="clip c5">🎙 Voiceover.wav<br>▅▂▇▃▆▅▂▇▃▅▆▂▅▇▃▆▅▂▇▃</div></div></div>
+<div class="track"><div class="label v2">V2</div><div class="lane" id="laneV2"></div></div>
+<div class="track"><div class="label v1">V1</div><div class="lane" id="laneV1"></div></div>
+<div class="track"><div class="label tt">T</div><div class="lane" id="laneT"></div></div>
+<div class="track"><div class="label a1">A1</div><div class="lane" id="laneA1"></div></div>
+<div class="track"><div class="label a2">A2</div><div class="lane" id="laneA2"></div></div>
 </div>
 
 <div class="fx">
@@ -123,34 +113,66 @@ nav .on{color:#f5b942}
 <div onclick="togglePanel()"><i>•••</i>More</div>
 </div>
 <div class="thumbs" id="thumbs"></div>
-
 <nav>
-<button><span>▤</span>Projects</button>
-<button class="on"><span>✂</span>Editor</button>
+<button><span>▤</span>Projects</button><button class="on"><span>✂</span>Editor</button>
 <button><span>▦</span>Templates</button>
 <button onclick="document.getElementById('file').click()"><span>⛰</span>Media</button>
 <button><span>✎</span>Edit</button>
 </nav>
-
 <input type="file" id="file" accept="image/*,video/*" hidden>
 <input type="file" id="music" accept="audio/*" hidden>
 <audio id="audio" loop></audio>
 
 <script>
-let selected=null,filterIndex=0,fontIndex=0,animIndex=0;
+let selected=null,filterIndex=0,fontIndex=0,animIndex=0,uid=0;
 let filters=['none'];
 for(let i=1;i<100;i++)filters.push('hue-rotate('+((i*37)%360)+'deg) saturate('+(1+(i%5)*.4)+') contrast('+(.8+(i%4)*.25)+') brightness('+(.85+(i%3)*.2)+') sepia('+((i%4)*.25)+')');
 let names=['Cinematic','Vintage','Vivid','B&W','Warm','Cool','Film','Golden'];
 let grads=['linear-gradient(135deg,#123,#f5b942)','linear-gradient(135deg,#5a2a00,#f5b942)','linear-gradient(135deg,#0af,#0f6)','linear-gradient(135deg,#111,#aaa)','linear-gradient(135deg,#f60,#fc0)','linear-gradient(135deg,#06c,#9df)','linear-gradient(135deg,#333,#876)','linear-gradient(135deg,#f5b942,#7a4a00)'];
-let thumbs=document.getElementById('thumbs');
 names.forEach((n,i)=>{let d=document.createElement('div');d.className='thumb'+(i==0?' sel':'');
 d.innerHTML='<div style="background:'+grads[i]+'"></div>'+n;
 d.onclick=()=>{document.querySelectorAll('.thumb').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');setFilter(i*7+1)};
-thumbs.appendChild(d)});
+document.getElementById('thumbs').appendChild(d)});
 let emojis=['😀','❤️','⭐','🔥','👍','🎉','😎','🌸'];
 let fonts=['Arial','Georgia','Courier New','Impact','Comic Sans MS','Verdana','cursive'];
+function addClip(laneId,label,bg,color){
+let lane=document.getElementById(laneId);
+let c=document.createElement('div');c.className='clip';c.id='clip'+(++uid);
+let count=lane.children.length;
+c.style.left=(4+count*18)+'%';c.style.width='55%';
+c.style.backgroundColor=color||'#7b3ff2';
+if(bg)c.style.backgroundImage='url('+bg+')';
+c.innerHTML='<span>'+label+'</span>';
+lane.appendChild(c);makeClipDrag(c);return c;
+}
+function makeClipDrag(c){
+let mode=null,sx,ox,ow;
+c.addEventListener('pointerdown',e=>{
+let r=c.getBoundingClientRect(),x=e.clientX-r.left;
+mode=x<22?'left':(x>r.width-22?'right':'move');
+sx=e.clientX;ox=c.offsetLeft;ow=c.offsetWidth;
+c.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
+c.addEventListener('pointermove',e=>{
+if(!mode)return;let dx=e.clientX-sx,lane=c.parentElement;
+if(mode=='move')c.style.left=Math.max(0,Math.min(ox+dx,lane.clientWidth-c.offsetWidth))+'px';
+if(mode=='right')c.style.width=Math.max(45,Math.min(ow+dx,lane.clientWidth-ox))+'px';
+if(mode=='left'){let w=Math.max(45,ow-dx);c.style.left=Math.max(0,ox+ow-w)+'px';c.style.width=w+'px'}
+e.preventDefault()});
+c.addEventListener('pointerup',()=>mode=null);
+c.addEventListener('pointercancel',()=>mode=null);
+}
+function linkClip(el,clip){el.dataset.clip=clip.id}
+function updateClip(el,label,bg){
+let c=document.getElementById(el.dataset.clip);if(!c)return;
+if(label)c.innerHTML='<span>'+label+'</span>';
+if(bg)c.style.backgroundImage='url('+bg+')';
+}
+let media=document.getElementById('media');
+linkClip(media,addClip('laneV1','🌍 World Map','https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/640px-World_map_-_low_resolution.svg.png'));
+addClip('laneA1','♪ Music — Cinematic ▂▅▃▇▅▂▆▃▅▇',null,'#0b5c46');
+addClip('laneA2','🎙 Voiceover.wav ▅▂▇▃▆▅▂▇',null,'#083f3a');
 function applyT(el){el.style.transform='scale('+(el.dataset.sx||1)+','+(el.dataset.sy||1)+') rotate('+(el.dataset.r||0)+'deg)'}
-function select(el){document.querySelectorAll('.sel').forEach(e=>{if(!e.classList.contains('thumb'))e.classList.remove('sel')});
+function select(el){document.querySelectorAll('.drag.sel').forEach(e=>e.classList.remove('sel'));
 selected=el;if(el)el.classList.add('sel')}
 function need(){if(!selected){alert('Pehle photo/text select karo');return true}return false}
 function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display=='grid'?'none':'grid'}
@@ -162,14 +184,18 @@ function setOpacity(v){if(need())return;selected.style.opacity=v/100}
 function flip(){if(need())return;selected.dataset.sx=-(selected.dataset.sx||1);applyT(selected)}
 function copySel(){if(need())return;let c=selected.cloneNode(true);c.removeAttribute('id');
 c.style.left=(selected.offsetLeft+25)+'px';c.style.top=(selected.offsetTop+25)+'px';
-document.getElementById('preview').appendChild(c);makeDrag(c);select(c)}
+document.getElementById('preview').appendChild(c);makeDrag(c);
+linkClip(c,addClip(c.classList.contains('txt')?'laneT':'laneV2',c.textContent||'Copy',null,'#6a1b9a'));select(c)}
 function nextFont(){if(!selected||!selected.classList.contains('txt')){alert('Pehle Text select karo');return}
 fontIndex=(fontIndex+1)%fonts.length;selected.style.fontFamily=fonts[fontIndex]}
 function nextAnim(){if(need())return;let a=['','bounce .8s infinite','spin 2s linear infinite','fade 1.2s infinite'];
 animIndex=(animIndex+1)%a.length;selected.style.animation=a[animIndex]}
 function toggleShadow(){if(need())return;selected.style.boxShadow=selected.style.boxShadow?'':'8px 8px 18px rgba(0,0,0,.7)'}
 function setSpeed(){let v=document.querySelector('#media video');if(v)v.playbackRate=v.playbackRate==1?.5:1;else alert('Pehle video daalo')}
-function splitClip(){alert('Clip split ho gaya ✂')}
+function splitClip(){if(need())return;let c=document.getElementById(selected.dataset.clip);
+if(c){let n=c.cloneNode(true);n.id='clip'+(++uid);n.style.width=(c.offsetWidth/2)+'px';
+c.style.width=(c.offsetWidth/2)+'px';n.style.left=(c.offsetLeft+c.offsetWidth+2)+'px';
+c.parentElement.appendChild(n);makeClipDrag(n)}alert('Clip split ho gaya ✂')}
 function makeDrag(el){
 let pts=new Map(),sx,sy,ox,oy,sd=0,ssx=1,ssy=1;
 if(!el.dataset.sx){el.dataset.sx=1;el.dataset.sy=1;el.dataset.r=0}
@@ -181,52 +207,61 @@ e.preventDefault();e.stopPropagation()});
 el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;
 pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
 if(pts.size==2){let a=[...pts.values()];let k=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/sd;
-el.dataset.sx=Math.sign(ssx)*Math.max(.3,Math.min(3,Math.abs(ssx*k)));
-el.dataset.sy=Math.max(.3,Math.min(3,ssy*k));applyT(el);return}
-el.style.left=Math.max(0,ox+e.clientX-sx)+'px';
-el.style.top=Math.max(0,oy+e.clientY-sy)+'px';e.preventDefault()});
+el.dataset.sx=Math.sign(ssx)*Math.max(.05,Math.abs(ssx*k));
+el.dataset.sy=Math.max(.05,ssy*k);applyT(el);return}
+el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';e.preventDefault()});
 let end=e=>pts.delete(e.pointerId);
 el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
-makeDrag(document.getElementById('media'));
-document.querySelectorAll('.clip').forEach(c=>{
-let sx,ox;c.addEventListener('pointerdown',e=>{sx=e.clientX;ox=c.offsetLeft;c.setPointerCapture(e.pointerId);e.preventDefault()});
-c.addEventListener('pointermove',e=>{if(sx!=null)c.style.left=Math.max(0,ox+e.clientX-sx)+'px'});
-c.addEventListener('pointerup',()=>sx=null);
-});
+makeDrag(media);
 function addText(){let d=document.createElement('div');d.className='drag txt';d.textContent='Your Text';
-document.getElementById('preview').appendChild(d);makeDrag(d);select(d)}
+document.getElementById('preview').appendChild(d);makeDrag(d);
+linkClip(d,addClip('laneT','T Your Text',null,'#ff9800'));select(d)}
 function addSticker(){let d=document.createElement('div');d.className='drag sticker';
 d.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-document.getElementById('preview').appendChild(d);makeDrag(d);select(d)}
-function delSel(){if(need())return;selected.remove();selected=null}
+document.getElementById('preview').appendChild(d);makeDrag(d);
+linkClip(d,addClip('laneV2',d.textContent+' Sticker',null,'#6a4a00'));select(d)}
+function delSel(){if(need())return;let c=document.getElementById(selected.dataset.clip);
+if(c)c.remove();selected.remove();selected=null}
 function editText(){if(!selected||!selected.classList.contains('txt')){alert('Pehle Text select karo');return}
-let t=prompt('Apna text likho',selected.textContent);if(t)selected.textContent=t}
+let t=prompt('Apna text likho',selected.textContent);
+if(t){selected.textContent=t;updateClip(selected,'T '+t)}}
 function setColor(c){if(need())return;if(selected.classList.contains('txt'))selected.style.color=c;else selected.style.background=c}
-function setFilter(i){filterIndex=i%100;let m=document.getElementById('media');
-let inner=m.querySelector('img,video');if(inner)inner.style.filter=filters[filterIndex];else m.style.filter=filters[filterIndex]}
+function setFilter(i){filterIndex=i%100;let inner=media.querySelector('img,video');
+if(inner)inner.style.filter=filters[filterIndex]}
 function nextFilter(){setFilter(filterIndex+1);alert('Filter '+filterIndex+'/100')}
-function togglePlay(){let v=document.querySelector('#media video'),a=document.getElementById('audio'),b=document.getElementById('play');
+function togglePlay(){let v=media.querySelector('video'),a=document.getElementById('audio'),b=document.getElementById('play');
 if(v){v.paused?v.play():v.pause();b.textContent=v.paused?'▶':'⏸'}
 else if(a.src){a.paused?a.play():a.pause();b.textContent=a.paused?'▶':'⏸'}
-else document.getElementById('file').click()}
+else{b.textContent=b.textContent=='▶'?'⏸':'▶'}}
 async function savePhoto(){select(null);
-let canvas=await html2canvas(document.getElementById('preview'));
-let a=document.createElement('a');a.download='premium-pro.png';a.href=canvas.toDataURL('image/png');a.click()}
+let canvas=await html2canvas(document.getElementById('preview'),{scale:4,useCORS:true});
+let a=document.createElement('a');a.download='premium-pro-4k.png';a.href=canvas.toDataURL('image/png');a.click()}
 document.getElementById('file').addEventListener('change',e=>{
 let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);
-let m=document.getElementById('media');m.style.display='block';
-m.innerHTML=f.type.startsWith('video')?'<video src="'+url+'" autoplay loop playsinline></video>':'<img src="'+url+'">';
-document.getElementById('play').textContent='⏸';select(m)});
+media.innerHTML=f.type.startsWith('video')?'<video src="'+url+'" autoplay loop playsinline></video>':'<img src="'+url+'">';
+updateClip(media,(f.type.startsWith('video')?'🎬 ':'🖼 ')+f.name,f.type.startsWith('image')?url:null);
+document.getElementById('play').textContent='⏸';select(media)});
 document.getElementById('music').addEventListener('change',e=>{
 let f=e.target.files[0];if(!f)return;let a=document.getElementById('audio');
-a.src=URL.createObjectURL(f);a.play()});
+a.src=URL.createObjectURL(f);a.play();
+let lane=document.getElementById('laneA1');lane.innerHTML='';
+addClip('laneA1','♪ '+f.name+' ▂▅▃▇▅▂▆▃',null,'#0b5c46')});
 let st=document.createElement('style');
 st.textContent='@keyframes bounce{0%,100%{margin-top:0}50%{margin-top:-25px}}@keyframes spin{from{rotate:0deg}to{rotate:360deg}}@keyframes fade{0%,100%{opacity:1}50%{opacity:.2}}';
 document.head.appendChild(st);
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
 
 
 
