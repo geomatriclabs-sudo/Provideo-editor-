@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,23 +18,26 @@ header b{font-size:20px}header b span{color:#f5b942}
 .tag i{color:red;font-style:normal}.k4{position:absolute;top:10px;right:10px;color:#f5b942;border:1px solid #f5b942;padding:3px 7px;border-radius:5px;z-index:99}
 #play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);color:#fff;font-size:24px;z-index:98}
 .time{display:flex;justify-content:space-between;padding:7px 12px;font-size:12px;color:#ccc;background:#0d0d0d}
-input[type=range]{accent-color:#f5b942}
-.seek{width:96%;margin:0 2%}
+input[type=range]{accent-color:#f5b942}.seek{width:96%;margin:0 2%}
 .tools{display:flex;overflow-x:auto;padding:8px;background:#111}
 .tools button{flex:1;min-width:62px;background:none;border:0;color:#ddd;font-size:12px}
 .tools button span{display:block;font-size:21px;color:#f5b942;margin-bottom:3px}
-#timeline{background:#0b0b0b;padding:10px;border-top:1px solid #2a2110;position:relative}
-#timeline h3{font-size:15px;margin-bottom:8px}#timeline h3 span{color:#f5b942;margin-left:12px;font-size:13px}
+#timeline{background:#0b0b0b;padding:10px;border-top:1px solid #2a2110}
+#timeline h3{font-size:15px;margin-bottom:8px}#timeline h3 span{color:#f5b942;margin-left:8px;font-size:12px}
+#scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#scroll::-webkit-scrollbar{display:none}
+#inner{width:220%;position:relative;padding-right:10px}
 .ruler{display:flex;justify-content:space-between;color:#888;font-size:10px;margin:0 0 6px 42px}
 .track{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.label{width:34px;text-align:center;border-radius:6px;padding:5px 0;font-size:12px;font-weight:bold;flex:none}
+.label{width:34px;text-align:center;border-radius:6px;padding:5px 0;font-size:12px;font-weight:bold;flex:none;position:sticky;left:0;z-index:60}
 .v2{background:#6a4a00}.v1{background:#333}.tt{background:#6a1b9a}.a1,.a2{background:#00695c}
 .lane{position:relative;flex:1;height:44px;background:#181818;border-radius:7px;overflow:hidden}
-.clip{position:absolute;top:0;height:44px;border-radius:7px;padding:5px 14px;font-size:11px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;white-space:nowrap;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.35)}
-.clip:before,.clip:after{content:"┃";position:absolute;top:12px;color:#fff;font-weight:bold}
-.clip:before{left:2px}.clip:after{right:2px}
-.clip span{background:rgba(0,0,0,.55);padding:2px 5px;border-radius:4px}
-#head{position:absolute;top:58px;bottom:8px;left:52%;width:2px;background:#f5b942;z-index:50;pointer-events:none}
+.clip{position:absolute;top:0;height:44px;border-radius:7px;padding:5px 16px;font-size:11px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;white-space:nowrap;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.35)}
+.clip:before,.clip:after{content:"┃";position:absolute;top:11px;color:#fff;font-weight:bold;font-size:16px}
+.clip:before{left:3px}.clip:after{right:3px}
+.clip span{background:rgba(0,0,0,.55);padding:2px 5px;border-radius:4px;pointer-events:none}
+.clip.active{border:3px solid #f5b942;box-shadow:0 0 12px #f5b942;z-index:5}
+#head{position:absolute;top:24px;bottom:0;left:52%;width:2px;background:#f5b942;z-index:50;pointer-events:none}
 .fx{display:flex;gap:14px;overflow-x:auto;padding:10px;background:#111;text-align:center;font-size:12px}
 .fx div{flex:none}.fx i{display:block;font-style:normal;font-size:22px;color:#f5b942}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px;background:#111}
@@ -44,12 +48,15 @@ nav{display:flex;background:#0d0d0d;border-top:1px solid #2a2110;padding:8px 0}
 nav button{flex:1;background:none;border:0;color:#aaa;font-size:12px}
 nav button span{display:block;font-size:20px}nav .on{color:#f5b942}
 .drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:center;z-index:20}
-.sel{outline:3px solid #00e5ff}
+.sel{outline:3px solid #f5b942;box-shadow:0 0 14px #f5b942}
 #media{left:8%;top:16%;width:84%;height:68%;border-radius:12px;overflow:hidden}
-#media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none;image-rendering:auto}
+#media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .txt{left:32%;top:8%;font-size:26px;font-weight:bold;text-shadow:2px 2px 4px #000;padding:6px;white-space:nowrap}
 .sticker{left:74%;top:10%;font-size:52px}
-#panel{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#161616}
+#panelWrap{display:none;background:#161616}
+#backBar{display:flex;align-items:center;gap:10px;padding:10px;background:#1d1d1d;border-bottom:1px solid #333}
+#backBtn{background:#f5b942;color:#000;border:0;border-radius:20px;padding:9px 18px;font-weight:bold;font-size:15px}
+#panel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px}
 #panel button{height:46px;border:0;border-radius:10px;background:#2c2c2c;color:#fff}
 #panel label{font-size:12px;align-self:center}#panel input{width:100%}
 </style>
@@ -63,8 +70,8 @@ nav button span{display:block;font-size:20px}nav .on{color:#f5b942}
 <div id="media" class="drag"><img crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1280px-World_map_-_low_resolution.svg.png"></div>
 <button id="play" onclick="togglePlay()">▶</button>
 </div>
-<div class="time"><span>Ep. 04 — Ancient Routes</span><span id="tcode">00:01:24 / 00:03:18</span></div>
-<input class="seek" type="range" value="35" oninput="document.getElementById('head').style.left=(12+this.value*.8)+'%'">
+<div class="time"><span>Ep. 04 — Ancient Routes</span><span>00:01:24 / 00:03:18</span></div>
+<input class="seek" type="range" value="35" oninput="document.getElementById('head').style.left=(5+this.value*1.8)+'%'">
 
 <div class="tools">
 <button onclick="alert('Layer ke kinare ko finger se kheecho, lamba-chota hoga')"><span>◆</span>Trim</button>
@@ -77,6 +84,8 @@ nav button span{display:block;font-size:20px}nav .on{color:#f5b942}
 <button onclick="document.getElementById('file').click()"><span>＋</span>Media</button>
 </div>
 
+<div id="panelWrap">
+<div id="backBar"><button id="backBtn" onclick="closePanel()">✕ Back</button><b>Effects / More Tools</b></div>
 <div id="panel">
 <button onclick="flip()">Flip</button><button onclick="copySel()">Copy</button>
 <button onclick="nextFont()">Font</button><button onclick="nextAnim()">Animation</button>
@@ -91,16 +100,19 @@ nav button span{display:block;font-size:20px}nav .on{color:#f5b942}
 <label>BG</label><input type="color" value="#000000" oninput="document.getElementById('preview').style.background=this.value">
 <label>Volume</label><input type="range" min="0" max="100" value="100" oninput="document.getElementById('audio').volume=this.value/100">
 </div>
+</div>
 
 <div id="timeline">
-<h3>Timeline <span>Layer kinara kheecho = lamba-chota</span></h3>
-<div class="ruler"><span>00:00:20</span><span>00:00:40</span><span>00:01:00</span><span>00:01:20</span><span>00:01:40</span><span>00:02:00</span></div>
+<h3>Timeline <span>Khali jagah bाएं kheecho = sab layer ek saath</span></h3>
+<div id="scroll"><div id="inner">
+<div class="ruler"><span>00:00</span><span>00:20</span><span>00:40</span><span>01:00</span><span>01:20</span><span>01:40</span><span>02:00</span><span>02:20</span><span>02:40</span><span>03:00</span></div>
 <div id="head"></div>
 <div class="track"><div class="label v2">V2</div><div class="lane" id="laneV2"></div></div>
 <div class="track"><div class="label v1">V1</div><div class="lane" id="laneV1"></div></div>
 <div class="track"><div class="label tt">T</div><div class="lane" id="laneT"></div></div>
 <div class="track"><div class="label a1">A1</div><div class="lane" id="laneA1"></div></div>
 <div class="track"><div class="label a2">A2</div><div class="lane" id="laneA2"></div></div>
+</div></div>
 </div>
 
 <div class="fx">
@@ -138,8 +150,7 @@ let fonts=['Arial','Georgia','Courier New','Impact','Comic Sans MS','Verdana','c
 function addClip(laneId,label,bg,color){
 let lane=document.getElementById(laneId);
 let c=document.createElement('div');c.className='clip';c.id='clip'+(++uid);
-let count=lane.children.length;
-c.style.left=(4+count*18)+'%';c.style.width='55%';
+c.style.left=(4+lane.children.length*140)+'px';c.style.width='280px';
 c.style.backgroundColor=color||'#7b3ff2';
 if(bg)c.style.backgroundImage='url('+bg+')';
 c.innerHTML='<span>'+label+'</span>';
@@ -148,20 +159,32 @@ lane.appendChild(c);makeClipDrag(c);return c;
 function makeClipDrag(c){
 let mode=null,sx,ox,ow;
 c.addEventListener('pointerdown',e=>{
+selectClip(c);
 let r=c.getBoundingClientRect(),x=e.clientX-r.left;
-mode=x<22?'left':(x>r.width-22?'right':'move');
+mode=x<26?'left':(x>r.width-26?'right':'move');
 sx=e.clientX;ox=c.offsetLeft;ow=c.offsetWidth;
+c.style.left=ox+'px';c.style.width=ow+'px';
 c.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
 c.addEventListener('pointermove',e=>{
 if(!mode)return;let dx=e.clientX-sx,lane=c.parentElement;
 if(mode=='move')c.style.left=Math.max(0,Math.min(ox+dx,lane.clientWidth-c.offsetWidth))+'px';
 if(mode=='right')c.style.width=Math.max(45,Math.min(ow+dx,lane.clientWidth-ox))+'px';
-if(mode=='left'){let w=Math.max(45,ow-dx);c.style.left=Math.max(0,ox+ow-w)+'px';c.style.width=w+'px'}
+if(mode=='left'){let w=Math.max(45,ow-dx);let l=ox+ow-w;
+if(l<0){w=w+l;l=0}c.style.left=l+'px';c.style.width=w+'px'}
 e.preventDefault()});
-c.addEventListener('pointerup',()=>mode=null);
-c.addEventListener('pointercancel',()=>mode=null);
+let end=()=>{mode=null};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
 }
-function linkClip(el,clip){el.dataset.clip=clip.id}
+function selectClip(c){
+document.querySelectorAll('.clip.active').forEach(e=>e.classList.remove('active'));
+c.classList.add('active');
+let t=c.dataset.target?document.getElementById(c.dataset.target):null;
+if(t)select(t,true);
+}
+function linkClip(el,clip){
+if(!el.id)el.id='el'+(++uid);
+el.dataset.clip=clip.id;clip.dataset.target=el.id;
+}
 function updateClip(el,label,bg){
 let c=document.getElementById(el.dataset.clip);if(!c)return;
 if(label)c.innerHTML='<span>'+label+'</span>';
@@ -172,17 +195,26 @@ linkClip(media,addClip('laneV1','🌍 World Map','https://upload.wikimedia.org/w
 addClip('laneA1','♪ Music — Cinematic ▂▅▃▇▅▂▆▃▅▇',null,'#0b5c46');
 addClip('laneA2','🎙 Voiceover.wav ▅▂▇▃▆▅▂▇',null,'#083f3a');
 function applyT(el){el.style.transform='scale('+(el.dataset.sx||1)+','+(el.dataset.sy||1)+') rotate('+(el.dataset.r||0)+'deg)'}
-function select(el){document.querySelectorAll('.drag.sel').forEach(e=>e.classList.remove('sel'));
-selected=el;if(el)el.classList.add('sel')}
+function select(el,fromClip){
+document.querySelectorAll('.drag.sel').forEach(e=>e.classList.remove('sel'));
+selected=el;if(el)el.classList.add('sel');
+if(el&&!fromClip){
+document.querySelectorAll('.clip.active').forEach(e=>e.classList.remove('active'));
+let c=document.getElementById(el.dataset.clip);if(c)c.classList.add('active');
+}}
 function need(){if(!selected){alert('Pehle photo/text select karo');return true}return false}
-function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display=='grid'?'none':'grid'}
+function togglePanel(){let p=document.getElementById('panelWrap');
+p.style.display=p.style.display=='block'?'none':'block';
+if(p.style.display=='block')p.scrollIntoView({behavior:'smooth'})}
+function closePanel(){document.getElementById('panelWrap').style.display='none';
+document.getElementById('preview').scrollIntoView({behavior:'smooth'})}
 function setZoom(v){if(need())return;selected.dataset.sx=(selected.dataset.sx<0?-1:1)*v/100;selected.dataset.sy=v/100;applyT(selected)}
 function setWide(v){if(need())return;selected.dataset.sx=(selected.dataset.sx<0?-1:1)*v/100;applyT(selected)}
 function setTall(v){if(need())return;selected.dataset.sy=v/100;applyT(selected)}
 function setRotate(v){if(need())return;selected.dataset.r=v;applyT(selected)}
 function setOpacity(v){if(need())return;selected.style.opacity=v/100}
 function flip(){if(need())return;selected.dataset.sx=-(selected.dataset.sx||1);applyT(selected)}
-function copySel(){if(need())return;let c=selected.cloneNode(true);c.removeAttribute('id');
+function copySel(){if(need())return;let c=selected.cloneNode(true);c.id='el'+(++uid);
 c.style.left=(selected.offsetLeft+25)+'px';c.style.top=(selected.offsetTop+25)+'px';
 document.getElementById('preview').appendChild(c);makeDrag(c);
 linkClip(c,addClip(c.classList.contains('txt')?'laneT':'laneV2',c.textContent||'Copy',null,'#6a1b9a'));select(c)}
@@ -193,8 +225,8 @@ animIndex=(animIndex+1)%a.length;selected.style.animation=a[animIndex]}
 function toggleShadow(){if(need())return;selected.style.boxShadow=selected.style.boxShadow?'':'8px 8px 18px rgba(0,0,0,.7)'}
 function setSpeed(){let v=document.querySelector('#media video');if(v)v.playbackRate=v.playbackRate==1?.5:1;else alert('Pehle video daalo')}
 function splitClip(){if(need())return;let c=document.getElementById(selected.dataset.clip);
-if(c){let n=c.cloneNode(true);n.id='clip'+(++uid);n.style.width=(c.offsetWidth/2)+'px';
-c.style.width=(c.offsetWidth/2)+'px';n.style.left=(c.offsetLeft+c.offsetWidth+2)+'px';
+if(c){let w=c.offsetWidth/2;let n=c.cloneNode(true);n.id='clip'+(++uid);
+n.style.width=w+'px';c.style.width=w+'px';n.style.left=(c.offsetLeft+w+2)+'px';
 c.parentElement.appendChild(n);makeClipDrag(n)}alert('Clip split ho gaya ✂')}
 function makeDrag(el){
 let pts=new Map(),sx,sy,ox,oy,sd=0,ssx=1,ssy=1;
@@ -213,7 +245,7 @@ el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';e.preve
 let end=e=>pts.delete(e.pointerId);
 el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
-makeDrag(media);
+makeDrag(media);select(media);
 function addText(){let d=document.createElement('div');d.className='drag txt';d.textContent='Your Text';
 document.getElementById('preview').appendChild(d);makeDrag(d);
 linkClip(d,addClip('laneT','T Your Text',null,'#ff9800'));select(d)}
@@ -235,6 +267,7 @@ if(v){v.paused?v.play():v.pause();b.textContent=v.paused?'▶':'⏸'}
 else if(a.src){a.paused?a.play():a.pause();b.textContent=a.paused?'▶':'⏸'}
 else{b.textContent=b.textContent=='▶'?'⏸':'▶'}}
 async function savePhoto(){select(null);
+document.querySelectorAll('.clip.active').forEach(e=>e.classList.remove('active'));
 let canvas=await html2canvas(document.getElementById('preview'),{scale:4,useCORS:true});
 let a=document.createElement('a');a.download='premium-pro-4k.png';a.href=canvas.toDataURL('image/png');a.click()}
 document.getElementById('file').addEventListener('change',e=>{
@@ -245,7 +278,7 @@ document.getElementById('play').textContent='⏸';select(media)});
 document.getElementById('music').addEventListener('change',e=>{
 let f=e.target.files[0];if(!f)return;let a=document.getElementById('audio');
 a.src=URL.createObjectURL(f);a.play();
-let lane=document.getElementById('laneA1');lane.innerHTML='';
+document.getElementById('laneA1').innerHTML='';
 addClip('laneA1','♪ '+f.name+' ▂▅▃▇▅▂▆▃',null,'#0b5c46')});
 let st=document.createElement('style');
 st.textContent='@keyframes bounce{0%,100%{margin-top:0}50%{margin-top:-25px}}@keyframes spin{from{rotate:0deg}to{rotate:360deg}}@keyframes fade{0%,100%{opacity:1}50%{opacity:.2}}';
@@ -253,6 +286,18 @@ document.head.appendChild(st);
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
