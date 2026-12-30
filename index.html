@@ -4,26 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pro Video Editor</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#111;color:#fff;overflow:hidden}
-#preview{position:relative;height:52vh;background:#000;overflow:hidden;touch-action:none}
+body{background:#111;color:#fff}
+#preview{position:relative;height:48vh;background:#000;overflow:hidden;touch-action:none}
 .drag{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:center}
 .sel{outline:3px solid #00e5ff;outline-offset:2px}
 #media{left:25%;top:25%;width:220px;height:140px;border-radius:14px;background:linear-gradient(135deg,#ff0055,#ff8800);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
 #media img,#media video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .txt{left:35%;top:15%;font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px 4px #000;padding:8px}
 .shape{left:15%;top:65%;width:70px;height:70px;border-radius:50%;background:#00ccff}
-#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#1c1c1c}
-button{height:58px;border:0;border-radius:12px;background:#2c2c2c;color:#fff;font-size:14px}
+.sticker{left:70%;top:15%;font-size:56px;padding:6px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 10px 0;background:#1c1c1c}
+button{height:52px;border:0;border-radius:12px;background:#2c2c2c;color:#fff;font-size:14px}
 #del{background:#c62828}
-#bar{display:flex;gap:8px;align-items:center;padding:0 10px 10px;background:#1c1c1c}
-#bar button{flex:1}
-input[type=color]{width:58px;height:58px;border:0;background:none}
-#timeline{background:#181818;padding:10px;height:26vh}
+#save{background:#00bfa6}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#1c1c1c;font-size:13px}
+.bar button{flex:1}
+input[type=color]{width:52px;height:52px;border:0;background:none;flex:none}
+input[type=range]{flex:1}
+#timeline{background:#181818;padding:10px}
 h3{margin:4px 0 10px;font-weight:normal;font-size:16px}
-.track{position:relative;height:44px;background:#262626;border-radius:8px;margin-bottom:8px;overflow:hidden}
-.layer{position:absolute;left:30px;top:0;height:44px;width:55%;border-radius:8px;padding:12px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
+.track{position:relative;height:40px;background:#262626;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.layer{position:absolute;left:30px;top:0;height:40px;width:55%;border-radius:8px;padding:10px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none}
 #v{background:#7b3ff2}#a{background:#00bfa6}#t{background:#ff9800}
 </style>
 </head>
@@ -31,18 +35,33 @@ h3{margin:4px 0 10px;font-weight:normal;font-size:16px}
 <div id="preview">
 <div id="media" class="drag">VIDEO / PHOTO</div>
 </div>
-<div id="tools">
+<div class="row">
 <button onclick="document.getElementById('file').click()">Upload</button>
 <button onclick="addText()">+ Text</button>
 <button onclick="addShape()">+ Shape</button>
 <button id="del" onclick="delSel()">Delete</button>
 </div>
-<div id="bar">
+<div class="row">
+<button onclick="nextFilter()">Filter</button>
+<button onclick="document.getElementById('music').click()">Music</button>
+<button onclick="addSticker()">Sticker</button>
+<button id="save" onclick="savePhoto()">Save Photo</button>
+</div>
+<div class="bar">
 <button onclick="editText()">Edit Text</button>
-<input type="color" id="color" value="#ffffff" oninput="setColor(this.value)">
-<button onclick="alert('Export 4K')">Export 4K</button>
+<label>Color</label>
+<input type="color" value="#ffffff" oninput="setColor(this.value)">
+<label>BG</label>
+<input type="color" value="#000000" oninput="document.getElementById('preview').style.background=this.value">
+</div>
+<div class="bar">
+<label>Rotate</label>
+<input type="range" min="-180" max="180" value="0" oninput="setRotate(this.value)">
+<button onclick="toggleMusic()" id="playBtn">Play Music</button>
 </div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
+<input type="file" id="music" accept="audio/*" hidden>
+<audio id="audio" loop></audio>
 <div id="timeline">
 <h3>Timeline (Drag layers left-right)</h3>
 <div class="track"><div class="layer" id="v">Video Layer</div></div>
@@ -50,7 +69,13 @@ h3{margin:4px 0 10px;font-weight:normal;font-size:16px}
 <div class="track"><div class="layer" id="t">Text Layer</div></div>
 </div>
 <script>
-let selected=null;
+let selected=null,filterIndex=0;
+let filters=['none','grayscale(1)','sepia(1)','saturate(2)','hue-rotate(90deg)','contrast(1.5) brightness(1.2)','invert(1)'];
+let filterNames=['Normal','Black-White','Warm','Colorful','Cool','Bright','Invert'];
+let emojis=['😀','❤️','⭐','🔥','👍','🎉','😎','🌸'];
+function applyTransform(el){
+el.style.transform='scale('+(el.dataset.s||1)+') rotate('+(el.dataset.r||0)+'deg)';
+}
 function select(el){
 document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
 selected=el;if(el)el.classList.add('sel');
@@ -61,12 +86,12 @@ if(e.target.id=='preview')select(null);
 function makeDrag(el,onlyX){
 let pts=new Map(),sx,sy,ox,oy,startDist=0,startScale=1;
 if(!el.dataset.s)el.dataset.s=1;
+if(!el.dataset.r)el.dataset.r=0;
 el.addEventListener('pointerdown',e=>{
 select(el);
 pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
 el.setPointerCapture(e.pointerId);
-let r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
-sx=e.clientX;sy=e.clientY;ox=r.left-p.left;oy=r.top-p.top;
+sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;
 el.style.left=ox+'px';el.style.top=oy+'px';
 if(pts.size==2){
 let a=[...pts.values()];
@@ -81,18 +106,13 @@ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
 if(pts.size==2&&!onlyX){
 let a=[...pts.values()];
 let d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-let s=Math.max(.3,Math.min(3,startScale*d/startDist));
-el.dataset.s=s;el.style.transform='scale('+s+')';
-return;
+el.dataset.s=Math.max(.3,Math.min(3,startScale*d/startDist));
+applyTransform(el);return;
 }
 if(pts.size==1){
 let p=el.parentElement.getBoundingClientRect();
-let x=Math.max(0,Math.min(ox+e.clientX-sx,p.width-el.offsetWidth));
-el.style.left=x+'px';
-if(!onlyX){
-let y=Math.max(0,Math.min(oy+e.clientY-sy,p.height-el.offsetHeight));
-el.style.top=y+'px';
-}
+el.style.left=Math.max(0,Math.min(ox+e.clientX-sx,p.width-el.offsetWidth))+'px';
+if(!onlyX)el.style.top=Math.max(0,Math.min(oy+e.clientY-sy,p.height-el.offsetHeight))+'px';
 }
 e.preventDefault();
 });
@@ -112,6 +132,12 @@ let d=document.createElement('div');
 d.className='drag shape';
 document.getElementById('preview').appendChild(d);makeDrag(d,false);select(d);
 }
+function addSticker(){
+let d=document.createElement('div');
+d.className='drag sticker';
+d.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+document.getElementById('preview').appendChild(d);makeDrag(d,false);select(d);
+}
 function delSel(){
 if(!selected){alert('Pehle kuch select karo');return}
 selected.remove();selected=null;
@@ -126,19 +152,59 @@ if(!selected){alert('Pehle kuch select karo');return}
 if(selected.classList.contains('txt'))selected.style.color=c;
 else selected.style.background=c;
 }
+function setRotate(v){
+if(!selected){alert('Pehle kuch select karo');return}
+selected.dataset.r=v;applyTransform(selected);
+}
+function nextFilter(){
+let m=document.getElementById('media');
+if(!m){alert('Media box nahi hai');return}
+filterIndex=(filterIndex+1)%filters.length;
+let inner=m.querySelector('img,video');
+if(inner)inner.style.filter=filters[filterIndex];
+else m.style.filter=filters[filterIndex];
+alert('Filter: '+filterNames[filterIndex]);
+}
+function toggleMusic(){
+let a=document.getElementById('audio');
+if(!a.src){alert('Pehle Music button se gaana daalo');return}
+if(a.paused){a.play();document.getElementById('playBtn').textContent='Pause Music'}
+else{a.pause();document.getElementById('playBtn').textContent='Play Music'}
+}
+async function savePhoto(){
+select(null);
+let canvas=await html2canvas(document.getElementById('preview'));
+let a=document.createElement('a');
+a.download='my-design.png';
+a.href=canvas.toDataURL('image/png');
+a.click();
+}
 document.getElementById('file').addEventListener('change',e=>{
 let f=e.target.files[0];if(!f)return;
 let url=URL.createObjectURL(f);
 let m=document.getElementById('media');
 if(!m){alert('Media box delete ho gaya, page refresh karo');return}
+m.style.filter='none';filterIndex=0;
 m.innerHTML=f.type.startsWith('video')
 ?'<video src="'+url+'" autoplay loop muted playsinline></video>'
 :'<img src="'+url+'">';
 select(m);
 });
+document.getElementById('music').addEventListener('change',e=>{
+let f=e.target.files[0];if(!f)return;
+let a=document.getElementById('audio');
+a.src=URL.createObjectURL(f);a.play();
+document.getElementById('playBtn').textContent='Pause Music';
+});
 </script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
