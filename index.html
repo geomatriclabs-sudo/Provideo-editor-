@@ -371,6 +371,23 @@ el.style.animation=anims[i%10]+' '+dur+(featType=='animation'?' infinite':' 1')}
 return}
 oldApplyFeature()};
 </script>
+<style>
+#stage{position:fixed!important;top:52px;left:0;right:0;height:40vh;z-index:500;background:#000}
+#preview{height:40vh!important;max-height:40vh!important}
+#stageSpacer{height:40vh}
+header{position:fixed;top:0;left:0;right:0;z-index:501}
+body{padding-top:52px}
+</style>
+<script>
+(function(){
+let spacer=document.createElement('div');
+spacer.id='stageSpacer';
+let stage=document.getElementById('stage');
+stage.parentNode.insertBefore(spacer,stage.nextSibling);
+Element.prototype.scrollIntoView=function(){};
+})();
+</script>
+
 </body>
 </html>
 
