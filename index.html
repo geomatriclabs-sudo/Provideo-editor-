@@ -387,7 +387,152 @@ stage.parentNode.insertBefore(spacer,stage.nextSibling);
 Element.prototype.scrollIntoView=function(){};
 })();
 </script>
-
+<style>
+header{height:48px!important;padding:6px 10px!important}
+header b,.premium,.tag,.k4,.time,.seek{display:none!important}
+#export{padding:8px 18px!important}
+#stage{top:48px!important;height:46vh!important}
+#preview{height:46vh!important;max-height:46vh!important;max-width:100vw!important;width:auto!important}
+#stageSpacer{height:46vh!important}
+body{padding-top:48px!important}
+#seekBar{min-height:58px!important}
+</style>
+<script>
+document.querySelectorAll('.tag,.k4,.time,.seek,header b,.premium').forEach(function(e){e.remove()});
+(function(){
+let bar=document.getElementById('seekBar');
+if(!document.getElementById('fixedDelete')){
+let del=document.createElement('button');
+del.id='fixedDelete';del.innerHTML='🗑 Delete';
+del.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);background:#1d1d1d;color:#fff;border:1px solid #f5b942;border-radius:20px;padding:9px 14px;z-index:6';
+del.onclick=function(){delSel()};bar.appendChild(del)}
+if(!document.getElementById('fixedKey')){
+let key=document.createElement('button');
+key.id='fixedKey';key.innerHTML='◆ Keyframe';
+key.style.cssText='position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#1d1d1d;color:#fff;border:1px solid #f5b942;border-radius:20px;padding:9px 14px;z-index:6';
+key.onclick=function(){openKeyframe()};bar.appendChild(key)}
+let oldPick=pickRatio;
+pickRatio=function(r,btn){oldPick(r,btn);
+let p=document.getElementById('preview');
+p.style.width='auto';p.style.height='46vh'};
+})();
+function openTextStyle(){
+let el=selected;
+if(!el||!el.classList.contains('txt')){
+let texts=document.querySelectorAll('.txt');
+if(texts.length){el=texts[texts.length-1];select(el)}
+else{addText();return}}
+openTool('Text Style Aa',
+'<button class="goldBtn" onclick="editText()">✏ Text Likho / Badlo</button>'
++'<div class="row"><label>Text Size</label><input type="range" min="12" max="90" value="'+parseInt(el.style.fontSize||26)+'" oninput="selected.style.fontSize=this.value+\'px\'"></div>'
++'<div class="row"><label>Text Chauda-Patla</label><input type="range" min="30" max="300" value="100" oninput="selected.dataset.sx=this.value/100;applyT(selected)"></div>'
++'<div class="row"><label>Text Lamba-Chota</label><input type="range" min="30" max="300" value="100" oninput="selected.dataset.sy=this.value/100;applyT(selected)"></div>'
++'<div class="row"><label>Text Colour</label><input type="color" value="#ffffff" oninput="selected.style.color=this.value"></div>'
++'<div class="row"><label>BG Colour</label><input type="color" value="#000000" oninput="selected.style.background=this.value"></div>'
++'<div class="row"><label>BG Chauda-Patla</label><input type="range" min="0" max="60" value="10" oninput="selected.style.paddingLeft=this.value+\'px\';selected.style.paddingRight=this.value+\'px\'"></div>'
++'<div class="row"><label>BG Lamba-Chota</label><input type="range" min="0" max="60" value="6" oninput="selected.style.paddingTop=this.value+\'px\';selected.style.paddingBottom=this.value+\'px\'"></div>'
++'<div class="row"><label>BG Gol</label><input type="range" min="0" max="40" value="8" oninput="selected.style.borderRadius=this.value+\'px\'"></div>'
++'<div class="row"><label>Stroke</label><input type="range" min="0" max="6" value="0" oninput="setStroke(this.value)"></div>'
++'<div class="row"><label>Shadow</label><input type="range" min="0" max="20" value="4" oninput="selected.style.textShadow=this.value+\'px \'+this.value+\'px \'+this.value+\'px #000\'"></div>'
++'<div class="presetGrid">'
++'<button onclick="selected.style.background=\'transparent\'">BG None</button>'
++'<button onclick="nextFont()">Font Badlo</button>'
++'<button onclick="openFeature(\'animation\')">▶ Animation</button>'
++'<button onclick="openFeature(\'effects\')">✦ Effects</button>'
++'<button onclick="openFeature(\'filter\')">▦ Filters</button>'
++'<button onclick="openFeature(\'transition\')">⇄ Transition</button></div>')}
+let expRes='1080',expFps=30,expDur=10,expRec=null;
+document.getElementById('export').textContent='⬆ Export';
+document.getElementById('export').setAttribute('onclick','openExport()');
+function openExport(){
+openTool('Export ⬆',
+'<h4 style="margin-bottom:8px">Quality</h4><div class="presetGrid">'
++['480:480p','720:720p HD','1080:1080p Full HD','1440:2K','2160:4K'].map(function(s){
+let p=s.split(':');
+return '<button class="'+(expRes==p[0]?'sel':'')+'" onclick="expRes=\''+p[0]+'\';openExport()">'+p[1]+'</button>'}).join('')
++'</div><h4 style="margin-bottom:8px">FPS</h4><div class="presetGrid">'
++[24,30,60].map(function(f){
+return '<button class="'+(expFps==f?'sel':'')+'" onclick="expFps='+f+';openExport()">'+f+' FPS</button>'}).join('')
++'</div><h4 style="margin-bottom:8px">Kitna lamba (second)</h4><div class="presetGrid">'
++[5,10,15,30,60].map(function(d){
+return '<button class="'+(expDur==d?'sel':'')+'" onclick="expDur='+d+';openExport()">'+d+' sec</button>'}).join('')
++'</div><button class="goldBtn" onclick="startExport()">⬆ Video Export Karo</button>'
++'<button class="darkBtn" onclick="savePhoto()">🖼 Photo Export</button>'
++'<p id="expStatus" style="text-align:center;font-size:14px"></p>'
++'<p style="font-size:12px;color:#aaa">Export ke baad video Download folder me jayega. 1080p best hai.</p>')}
+function drawFrame(x,W,H){
+let pr=preview.getBoundingClientRect(),sx=W/pr.width,sy=H/pr.height;
+x.fillStyle=getComputedStyle(preview).backgroundColor;
+x.fillRect(0,0,W,H);
+document.querySelectorAll('#preview .drag').forEach(function(el){
+let r=el.getBoundingClientRect();
+let dx=(r.left-pr.left)*sx,dy=(r.top-pr.top)*sy,dw=r.width*sx,dh=r.height*sy;
+x.save();x.globalAlpha=parseFloat(el.style.opacity||1);
+let inner=el.querySelector('img,video,canvas');
+if(inner){try{x.filter=inner.style.filter||'none'}catch(e){}
+try{x.drawImage(inner,dx,dy,dw,dh)}catch(e){}}
+else if(el.textContent.trim()){
+if(el.style.background&&el.style.background!='transparent'){
+x.fillStyle=el.style.background;x.fillRect(dx,dy,dw,dh)}
+x.fillStyle=el.style.color||'#fff';
+x.font='bold '+(parseInt(el.style.fontSize||26)*sy)+'px Arial';
+x.textAlign='center';x.textBaseline='middle';
+x.shadowColor='#000';x.shadowBlur=6;
+x.fillText(el.textContent,dx+dw/2,dy+dh/2)}
+x.restore()});
+let sub=document.getElementById('subtitle');
+if(sub.style.display!='none'&&sub.textContent){
+x.fillStyle='rgba(0,0,0,.5)';x.fillRect(W*.05,H*.82,W*.9,H*.1);
+x.fillStyle='#fff';x.font='bold '+(H*.045)+'px Arial';x.textAlign='center';
+x.fillText(sub.textContent,W/2,H*.885)}}
+async function startExport(){
+let pr=preview.getBoundingClientRect(),ratio=pr.width/pr.height,short=+expRes,W,H;
+if(ratio>=1){H=short;W=Math.round(short*ratio)}else{W=short;H=Math.round(short/ratio)}
+W-=W%2;H-=H%2;
+let canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+let x=canvas.getContext('2d');
+let stream=canvas.captureStream(expFps);
+try{
+let ac=new (window.AudioContext||window.webkitAudioContext)();
+let dest=ac.createMediaStreamDestination();
+['audio','voiceAudio'].forEach(function(id){
+let a=document.getElementById(id);
+if(a.src&&!a._connected){let s=ac.createMediaElementSource(a);
+s.connect(dest);s.connect(ac.destination);a._connected=true}});
+document.querySelectorAll('#preview video').forEach(function(v){
+if(!v._connected){let s=ac.createMediaElementSource(v);
+s.connect(dest);s.connect(ac.destination);v._connected=true}});
+dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
+}catch(e){}
+let mime='video/webm;codecs=vp9,opus';
+if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+if(MediaRecorder.isTypeSupported('video/mp4'))mime='video/mp4';
+let chunks=[];
+expRec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:expRes>=2160?45000000:expRes>=1080?16000000:8000000});
+expRec.ondataavailable=function(e){chunks.push(e.data)};
+expRec.onstop=function(){
+let ext=mime.indexOf('mp4')>=0?'mp4':'webm';
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(chunks,{type:mime}));
+a.download='premium-pro-'+expRes+'p.'+ext;a.click();
+let st=document.getElementById('expStatus');
+if(st)st.textContent='✅ Export ho gaya, Download check karo'};
+deselectAll();playTime=0;scroller.scrollLeft=0;
+document.querySelectorAll('#preview video').forEach(function(v){v.currentTime=0});
+['audio','voiceAudio'].forEach(function(id){
+let a=document.getElementById(id);if(a.src)a.currentTime=0});
+if(!playing)togglePlay();
+expRec.start(200);
+let start=Date.now();
+(function loop(){
+drawFrame(x,W,H);
+let done=(Date.now()-start)/1000;
+let st=document.getElementById('expStatus');
+if(st)st.textContent='⏳ Export ho raha hai... '+Math.floor(done)+' / '+expDur+' sec';
+if(done<expDur)requestAnimationFrame(loop);
+else{if(expRec.state!='inactive')expRec.stop();if(playing)togglePlay()}
+})()}
+</script>
 </body>
 </html>
 
