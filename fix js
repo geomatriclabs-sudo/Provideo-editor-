@@ -1,0 +1,14 @@
+setInterval(()=>{
+let p=document.body.innerText;
+let playing=p.includes('⏸')||p.includes('❚');
+document.querySelectorAll('video').forEach(v=>{
+if(playing&&v.paused){v.play().catch(()=>{v.muted=true;v.play()})}
+if(!playing&&!v.paused)v.pause();
+});
+let d=document.getElementById('dbg');
+if(!d){d=document.createElement('div');d.id='dbg';
+d.style.cssText='position:fixed;top:60px;left:8px;z-index:9999;background:#000;color:#0f0;padding:4px 8px;font-size:12px;border-radius:6px';
+document.body.appendChild(d)}
+let v=document.querySelector('video');
+d.textContent=v?('video:'+(v.paused?'रुका':'चल रहा')+' '+v.currentTime.toFixed(1)+'s'):'video नहीं मिला';
+},500);
