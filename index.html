@@ -679,6 +679,115 @@ if(done<expDur)requestAnimationFrame(loop);
 else{if(expRec.state!='inactive')expRec.stop();if(playing)togglePlay()}
 })()}
 </script>
+<script>
+(function(){
+var bar=document.querySelector('.tools');
+var b=document.createElement('button');
+b.innerHTML='<span>✦</span>AI Tools';
+b.onclick=openAI;
+if(bar)bar.insertBefore(b,bar.children[1]);
+
+function el(){return (typeof selected!=='undefined'&&selected)?selected:media}
+function inner(e){return e.querySelector('img,video,canvas')}
+
+window.openAI=function(){
+openTool('AI Tools ✦',
+'<div class="presetGrid">'+
+'<button onclick="aiEnhance()">✨ Auto Enhance</button>'+
+'<button onclick="aiZoom()">🔍 Auto Zoom</button>'+
+'<button onclick="aiTTS()">🗣 Text to Speech</button>'+
+'<button onclick="aiTitle()">✍ Title Caption</button>'+
+'<button onclick="aiBeat()">🥁 Beat Marker</button>'+
+'<button onclick="aiColor()">🎨 Color Match</button>'+
+'</div><p style="font-size:12px">Pehle photo, video ya text layer select karo, phir AI tool dabao.</p>');
+};
+
+window.aiEnhance=function(){
+var i=inner(el());if(!i){alert('Pehle photo ya video select karo');return}
+i.style.filter='brightness(1.12) contrast(1.18) saturate(1.35) sharpness(1)';
+alert('Auto Enhance lag gaya ✨');
+};
+
+window.aiZoom=function(){
+var e=el();e._keys=e._keys||[];
+var t=(typeof playTime!=='undefined')?playTime:0;
+var sx=Math.abs(+(e.dataset.sx||1)),sy=+(e.dataset.sy||1);
+e._keys=e._keys.filter(function(k){return Math.abs(k.t-t)>.2&&Math.abs(k.t-(t+3))>.2});
+e._keys.push({t:t,x:e._x||0,y:e._y||0,sx:+(e.dataset.sx||1),sy:sy,r:+(e.dataset.r||0),o:1});
+e._keys.push({t:t+3,x:e._x||0,y:e._y||0,sx:(+(e.dataset.sx||1)<0?-1:1)*sx*1.35,sy:sy*1.35,r:+(e.dataset.r||0),o:1});
+e._keys.sort(function(a,b){return a.t-b.t});
+alert('Auto Zoom lag gaya, Play dabao 🔍');
+};
+
+window.aiTTS=function(){
+var txt=prompt('Jo bolwana hai wo likho','Namaste doston, video me swagat hai');
+if(!txt)return;
+var u=new SpeechSynthesisUtterance(txt);
+u.lang='hi-IN';u.rate=.95;
+speechSynthesis.cancel();speechSynthesis.speak(u);
+if(typeof addClip==='function')addClip('laneA2','🗣 '+txt.slice(0,25),null,'#0b5c46');
+};
+
+window.aiTitle=function(){
+var topic=prompt('Video kis bare me hai?','meri video');
+if(!topic)return;
+var list=[
+'🔥 '+topic+' | Dekho Kya Hua!',
+topic+' Ka Sabse Best Video 😍',
+'Ye '+topic+' Aapne Pehle Nahi Dekha Hoga!',
+topic+' | Full Video HD',
+'#'+topic.replace(/\s+/g,'')+' #viral #trending #video'
+];
+openTool('AI Title Caption ✍',list.map(function(s){
+return '<button class="darkBtn" onclick="aiUseTitle(this.textContent)">'+s+'</button>';
+}).join('')+'<p style="font-size:12px">Kisi par click karo, wo text layer ban jayega.</p>');
+};
+
+window.aiUseTitle=function(s){
+var d=document.createElement('div');
+d.className='drag txt';d.textContent=s;
+preview.appendChild(d);makeDrag(d);
+var c=addClip('laneT','T '+s.slice(0,25),null,'#ff9800');
+linkClip(d,c);select(d);closeTool();
+};
+
+window.aiBeat=async function(){
+var a=document.getElementById('audio');
+if(!a||!a.src){alert('Pehle Audio me music add karo, phir Beat Marker dabao');return}
+alert('Beat dhoondh raha hai, thoda ruko...');
+try{
+var buf=await (await fetch(a.src)).arrayBuffer();
+var ctx=new (window.AudioContext||window.webkitAudioContext)();
+var audio=await ctx.decodeAudioData(buf);
+var data=audio.getChannelData(0),sr=audio.sampleRate,marks=[];
+for(var t=0;t<audio.duration;t+=.25){
+var s=Math.floor(t*sr),max=0;
+for(var i=s;i<s+sr*.25&&i<data.length;i+=50)max=Math.max(max,Math.abs(data[i]));
+if(max>.75&&(!marks.length||t-marks[marks.length-1]>1))marks.push(t);
+}
+document.querySelectorAll('.beatMark').forEach(function(x){x.remove()});
+var innerBox=document.getElementById('inner');
+marks.slice(0,60).forEach(function(t){
+var m=document.createElement('div');
+m.className='beatMark';
+m.style.cssText='position:absolute;top:24px;bottom:0;width:2px;background:#00e5ff;z-index:65;pointer-events:none;left:'+(90+t*28)+'px';
+m.innerHTML='<span style="color:#00e5ff;font-size:14px">◆</span>';
+innerBox.appendChild(m);
+});
+alert(marks.length+' beat par neele nishan lag gaye 🥁');
+}catch(e){alert('Beat nahi mila, dusra music try karo')}
+};
+
+window.aiColor=function(){
+var n=0;
+document.querySelectorAll('.drag').forEach(function(e){
+var i=inner(e);if(i){i.style.filter='brightness(1.05) contrast(1.22) saturate(1.25) sepia(.18)';n++}
+});
+alert(n+' layer par ek jaisa cinematic color lag gaya 🎨');
+};
+})();
+</script>
+
 </body>
 </html>
 
