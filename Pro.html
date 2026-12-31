@@ -5,6 +5,10 @@
 f.onload=function(){
 var s=f.contentDocument.createElement('script');
 s.src='ai.js?v=1';
-f.contentDocument.body.appendChild(s);
+
+  f.contentDocument.body.appendChild(s);
+var t=f.contentDocument.createElement('script');
+t.src='fix.js?v=1';
+f.contentDocument.body.appendChild(t);
 };
 </script>
